@@ -10,12 +10,18 @@ changelog conventions this repository shares with the other concatn8 projects, a
 `docs/decisions/002-…` explains why the modules live here. If this session can't read
 that repository, say so before starting.
 
-- Before calling a change done, run `node --test tests/*.test.mjs`, and open the
-  playground (`python3 -m http.server`, then `/playground/`) for anything visual.
+- Before calling a change done, run `make check` (module tests, then gofmt, vet and
+  tests for the docs site), and open the playground (`make docs`, then `/playground/`)
+  for anything visual.
+- Docs site: Markdown in `docs/` (Diátaxis: guides, reference, development,
+  decisions), served by `tools/docs` (Go, copied from build-helpers). Every change that
+  adds or alters an export updates `docs/reference/<module>.md` in the same change.
+  `go test ./tools/docs` fails on broken links. How it works: `docs/development/docs-site.md`.
 - A module imports only its own files, other modules (`../<module>/x.js`) and
   `../config.js`. Anything app-specific (storage keys, colours, paths, text) comes from
   the app's `config.js`, never from code. When adding a config field, make the module
-  fail on load if it's missing, and document it in README and `modules/config.js`.
+  fail on load if it's missing, and document it in `docs/guides/adding-to-an-app.md`
+  and `modules/config.js`.
 - Every change here eventually reaches every app. Keep exports backwards compatible
   where it's cheap; when it isn't, say exactly what an app must change in the
   CHANGELOG entry.

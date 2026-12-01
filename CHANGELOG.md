@@ -22,3 +22,6 @@ The first shared module: the browser helpers every concatn8 app had its own copy
 - **vendor.sh and check-copy.sh:** copy a release into an app, and fail its CI if the
   copy is edited there.
 - **Playground:** each module running on its own, outside any app.
+- **Docs site:** guides, a reference for each module, the changelog and the playground at
+  [modules-docs.concatn8.com](https://modules-docs.concatn8.com), served by `tools/docs`
+  (copied from build-helpers' docs site, same look). `make docs` runs it locally.

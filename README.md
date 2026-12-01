@@ -1,5 +1,9 @@
 # concatn8-modules
 
+**Docs: [modules-docs.concatn8.com](https://modules-docs.concatn8.com)**, published from
+`master`, with the playground. Locally, `make docs` serves a live preview on
+http://localhost:6060, and the pages are readable as Markdown in [`docs/`](docs/index.md).
+
 Shared web modules for the concatn8 apps (Kanji Nexus, Reibun, Avalon, Shaberi and
 jpconj). Each module is plain ES modules with no build step. An app takes a copy of a
 released version, so it keeps working offline and only changes when someone updates
@@ -19,57 +23,19 @@ The theme (`base.css`) joins `web-core` in a later release.
 
 ```bash
 python3 -m http.server 8765    # then open http://localhost:8765/playground/
-node --test tests/*.test.mjs   # what CI runs
+make check                     # what CI runs: module tests + docs site tests
 ```
 
 The playground runs each module on its own, outside any app, with its own
 [`modules/config.js`](modules/config.js).
 
-## Adding the modules to an app
+## Adding the modules to an app, and releasing
 
-1. Copy a release into the app:
-
-   ```bash
-   tools/vendor.sh ../reibun/site/js/c8 web-core
-   ```
-
-   This writes `site/js/c8/web-core/`, `site/js/c8/version.js` and
-   `site/js/c8/SHA256SUMS`. The first time, it also writes a starting
-   `site/js/c8/config.js`.
-2. Fill in `site/js/c8/config.js` for the app. It's the app's own file and copying a
-   new release never touches it:
-
-   ```js
-   export default {
-     storagePrefix: 'reibun',                                // reibun_lang, reibun_theme
-     defaultLang: 'ja',                                      // 'ja' or 'en'
-     themeColor: { light: '#ffffff', dark: '#0f172a' },      // <meta name="theme-color">
-     serviceWorker: new URL('../../sw.js', import.meta.url), // the app's sw.js
-   };
-   ```
-
-3. Import from the copy: `import { t } from '../c8/web-core/prefs.js'`.
-4. Add the check to the app's CI, so an edit to the copy fails the build. Copy
-   `tools/check-copy.sh` into the app's `tools/` and run:
-
-   ```yaml
-   - name: Shared modules are unedited
-     run: tools/check-copy.sh site/js/c8
-   ```
-
-To update, run `vendor.sh` again with no module names: it refreshes every module the
-app already has. Read the [changelog](CHANGELOG.md) first, since 0.x releases may
-change anything.
-
-**Never edit the copy in an app.** Fix the module here, release it, and copy the
-release in. The check enforces this.
-
-## Releasing
-
-- Bump the patch number in `modules/version.js` and add a
-  `## [x.y.z] — YYYY-MM-DD — Title` entry to [CHANGELOG.md](CHANGELOG.md). A test fails
-  without it. The minor number only moves for a milestone called out on purpose.
-- Branches: feature → `development` (checks only) → `master` (the release).
+On the docs site: [Adding the modules to an app](docs/guides/adding-to-an-app.md) and
+[Releasing](docs/guides/releasing.md). In short: `tools/vendor.sh <app>/site/js/c8`
+copies a release in, the app fills in its own `site/js/c8/config.js`, and
+`tools/check-copy.sh` in the app's CI fails if the copy is edited. **Never edit the copy
+in an app.**
 
 ## Layout
 
@@ -81,7 +47,9 @@ modules/
 playground/          every module running on its own
 tools/vendor.sh      copy a release into an app
 tools/check-copy.sh  fail if an app's copy was edited
+tools/docs/          the docs site server (Go; make docs)
 tests/               node --test; release.test.mjs checks the release rules
+docs/                the docs site's pages
 docs/decisions/      decisions that only concern the modules
 ```
 
