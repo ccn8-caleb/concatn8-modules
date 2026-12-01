@@ -6,6 +6,22 @@ number. The minor number only moves for a milestone called out on purpose. 0.x i
 alpha: anything may change between releases, so read the entry before copying a new
 release into an app.
 
+## [0.1.8] — 2026-12-01 — Deploy after a tested release
+
+### Fixed
+
+- CI here: when master skipped the browser tests (development already passed the same
+  code), GitHub skipped the deploy job too, because it skips a job when any job it
+  depends on, directly or not, was skipped. 0.1.7's docs site didn't deploy. The deploy
+  job now has `if: ${{ !cancelled() && needs.build.result == 'success' }}`.
+
+### Moving an app onto it
+
+Nothing to copy: the module files are unchanged. In the deploy workflow, give every job
+after the build that has no `if:` of its own (usually `deploy`) the same condition:
+`if: ${{ !cancelled() && needs.build.result == 'success' }}`. Katachi's deploy job
+already has an `if:` that checks for a skipped job, so it deployed.
+
 ## [0.1.7] — 2026-12-01 — Browser tests once per change
 
 ### Added
