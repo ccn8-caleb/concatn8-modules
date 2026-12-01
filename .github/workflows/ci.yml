@@ -1,0 +1,29 @@
+# Branches: feature branches → development (checked) → master (the release).
+# Every push and pull request runs the tests, which include the release rules
+# (changelog entry for the version, module import boundaries, copy tools).
+name: CI
+
+on:
+  push:
+    branches: ["master", "development"]
+  pull_request:
+    branches: ["master", "development"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Shell scripts parse
+        run: bash -n tools/*.sh
+      - name: Tests
+        run: node --test tests/*.test.mjs
