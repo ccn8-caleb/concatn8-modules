@@ -30,6 +30,12 @@ test('config: fails on a page without ready, or an unknown step', () => {
   assert.throws(() => loadConfig(write('none.json', {})), /needs pages/);
   assert.throws(() => loadConfig(write('noready.json', { pages: [{ path: 'a.html' }] })), /ready/);
   assert.throws(() => loadConfig(write('step.json', { pages: [{ path: 'a.html', ready: 'x', steps: [{ hover: 'x' }] }] })), /needs one of/);
+  assert.throws(() => loadConfig(write('offline.json', { pages: [{ path: 'a.html', ready: 'x', offlineSteps: 'no' }] })), /offlineSteps is true or false/);
+});
+
+test('config: offlineSteps may be false', () => {
+  const app = loadConfig(write('offline-ok.json', { pages: [{ path: 'a.html', ready: 'x', offlineSteps: false }] }));
+  assert.equal(app.pages[0].offlineSteps, false);
 });
 
 test('the playground config loads', () => {
