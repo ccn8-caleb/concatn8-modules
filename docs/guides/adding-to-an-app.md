@@ -15,6 +15,9 @@ This writes `site/js/c8/web-core/`, `site/js/c8/version.js` (the release) and
 `site/js/c8/SHA256SUMS` (a checksum per copied file). The first time, it also writes a
 starting `site/js/c8/config.js`.
 
+Naming a module adds it: the modules the app already has are refreshed at the same
+time, so the whole copy is always one release.
+
 ## Fill in the app's settings
 
 `site/js/c8/config.js` is the app's own file: copying a new release never touches it.
@@ -40,6 +43,35 @@ import { toast } from '../c8/web-core/ui.js';
 
 An app can use only some of a module. Shaberi imports `prefs`, `pwa` and `util` and keeps
 its own icons; the other files are copied but never loaded by its pages.
+
+## Use the theme
+
+Copy `theme` in, then link its two stylesheets and the app's own `css/brand.css` on
+every page, in this order, before the app's other stylesheets:
+
+```html
+<link rel="stylesheet" href="js/c8/theme/tokens.css">
+<link rel="stylesheet" href="js/c8/theme/base.css">
+<link rel="stylesheet" href="css/brand.css">
+```
+
+`css/brand.css` is the app's identity in the family. It sets only the brand tokens
+([which, and how to pick them](../reference/theme.md#what-makes-each-app-different)):
+
+```css
+/* Reibun's colours in the concatn8 family theme (js/c8/theme). */
+:root {
+  --brand: #0369a1;
+  --brand-emblem: linear-gradient(90deg, #0ea5e9, #0369a1);
+}
+[data-theme="dark"] {
+  --brand: #0284c7;
+}
+```
+
+Keep app-only styles in the app's own stylesheets, never in a copy of the theme. An app
+built with a bundler, like Katachi, can `@import` `tokens.css` from its own stylesheet
+instead; the bundler then takes the font along.
 
 ## Check the copy in CI
 
