@@ -46,11 +46,69 @@ jobs:
           go vet ./...
           go test ./...
 
+  # The browser tests run once per change: on every push to development, and on
+  # master only for code that didn't already pass them on development (a commit
+  # pushed straight to master, or a release merged before development's run
+  # finished). Pull requests skip them. Manual runs always test.
+  tested:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: modules/browsers
+      - name: Already tested on development?
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node modules/browsers/tested.mjs
+
+  # The browser tests (modules/browsers) on the playground, in every engine people
+  # use: Chromium, Chrome, Edge, Firefox and WebKit, plus an Android and an iPhone
+  # size. Settings: tests/browsers.json. The table lands on the run's summary page.
+  browsers:
+    needs: tested
+    if: needs.tested.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # Chrome and Edge come with the runner image; Playwright brings its own
+      # Chromium, Firefox and WebKit.
+      - name: Install Playwright
+        run: |
+          npm install --prefix modules/browsers --no-package-lock --no-audit --no-fund
+          modules/browsers/node_modules/.bin/playwright install --with-deps chromium firefox webkit
+      - name: Browser tests
+        run: modules/browsers/node_modules/.bin/playwright test -c modules/browsers/playwright.config.mjs
+      - name: Results table
+        if: always()
+        run: node modules/browsers/summary.mjs
+      - name: Keep failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-test-results
+          path: browser-test-results/
+          retention-days: 14
+
   # Export the docs site as static files and package it as the Pages artifact.
   build:
-    needs: test
-    # Only master is ever deployed; development and PRs stop after the checks.
-    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: [test, browsers]
+    # Only master is ever deployed; development and PRs stop after the checks. A
+    # skipped browsers job (already tested on development) doesn't stop it; a
+    # failed one does.
+    if: ${{ !cancelled() && !failure() && github.ref == 'refs/heads/master' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

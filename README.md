@@ -19,16 +19,19 @@ it on purpose. Why it works this way: decision 002 in `ccn8-caleb/org-philosophy
 | `shell` | The page shell (`hub`): nav, phone tab bar, ⋯ sheet, Data panel frame, version footer | 0.1.4 |
 | `sw` | The service worker (`core`): network first, offline from the cache | 0.1.4 |
 | `breakdown` | The shared half of sentence breakdown: display, connection threads, logic chart, Grammar and Library pages, saved sentences (each app keeps its engine) | 0.1.5 |
+| `browsers` | The browser tests apps run in CI: every page in Chromium, Chrome, Edge, Firefox and WebKit, phone sizes, offline and install, and a weekly real-Safari run. Copied into `tests/c8/`, never the site | 0.1.7 |
 
 ## Try the modules
 
 ```bash
 python3 -m http.server 8765    # then open http://localhost:8765/playground/
-make check                     # what CI runs: module tests + docs site tests
+make check                     # module tests + docs site tests
 ```
 
 The playground runs each module on its own, outside any app, with its own
-[`modules/config.js`](modules/config.js).
+[`modules/config.js`](modules/config.js). CI also runs it in every browser (the
+`browsers` module, settings in [`tests/browsers.json`](tests/browsers.json)); to run
+that locally, see [Testing in browsers](docs/guides/testing-in-browsers.md).
 
 ## Adding the modules to an app, and releasing
 
@@ -45,11 +48,13 @@ modules/
   version.js         the release version, copied into every app
   config.js          the playground's config (each app has its own)
   web-core/          one folder per module
+  browsers/          the browser tests, copied into apps' tests/c8/ (not the site)
 playground/          every module running on its own
 tools/vendor.sh      copy a release into an app
 tools/check-copy.sh  fail if an app's copy was edited
 tools/docs/          the docs site server (Go; make docs)
-tests/               node --test; release.test.mjs checks the release rules
+tests/               node --test; release.test.mjs checks the release rules;
+                     browsers.json is the playground's browser-test settings
 docs/                the docs site's pages
 docs/decisions/      decisions that only concern the modules
 ```

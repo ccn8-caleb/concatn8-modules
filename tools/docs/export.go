@@ -92,10 +92,14 @@ func (s *site) export(dir, cname string) (int, error) {
 		return 0, err
 	}
 
-	// The playground and the modules, as they are.
+	// The playground and the modules, as they are, without installed packages (the
+	// browser tests' node_modules when they were run locally).
 	for _, d := range staticDirs {
 		src := filepath.Join(s.repo, d)
 		err = filepath.WalkDir(src, func(p string, de fs.DirEntry, err error) error {
+			if err == nil && de.IsDir() && de.Name() == "node_modules" {
+				return filepath.SkipDir
+			}
 			if err != nil || de.IsDir() {
 				return err
 			}
