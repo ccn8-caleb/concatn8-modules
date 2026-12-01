@@ -6,6 +6,34 @@ number. The minor number only moves for a milestone called out on purpose. 0.x i
 alpha: anything may change between releases, so read the entry before copying a new
 release into an app.
 
+## [0.1.5] — 2026-12-01 — Sentence breakdown
+
+### Added
+
+- **breakdown:** the half of sentence breakdown that doesn't depend on the language,
+  taken from Reibun 0.2.12 (Avalon had a copy): the Breakdown page's display (sentence
+  line, skeleton, pattern chips, badges, connection threads, the paragraph logic chart),
+  the Grammar and Library pages, the saved-sentence store, and `breakdown.css`. Each app
+  keeps its engine and its Breakdown page, and registers the engine with `useEngine`.
+- **config.breakdown:** the sentence language (`'ja'` or `'en'`), the backup's app id
+  and name, and the saved sentence's field names, so Reibun's (`ja`, `en`) and Avalon's
+  (`text`, `tr`) libraries load as before. Fails on load without them.
+- **Playground:** a breakdown page on a toy English engine with three patterns.
+
+### Moving an app onto it
+
+1. `tools/vendor.sh <app>/site/js/c8 breakdown`.
+2. Add `breakdown` to `config.js` (see the breakdown reference, "Settings"), keeping
+   the library's field names, and a `breakdown` page to `shell.pages`.
+3. Add `site/js/engine/c8.js`, which calls `useEngine` with the engine's catalog,
+   roles, word classes, `join` and `wordHtml`, and import it before anything in
+   `c8/breakdown/`.
+4. Point imports of the app's `render.js`, `threads.js`, `discourse.js` and store at
+   `c8/breakdown/`, and cut the Grammar and Library pages' entry modules down to
+   `mountGrammar` and `mountLibrary`. Delete the old copies.
+5. Link `js/c8/breakdown/breakdown.css` before `css/app.css`, and keep only the level
+   colours and the app's own sections in `css/app.css`.
+
 ## [0.1.4] — 2026-12-01 — App shell and service worker
 
 ### Added

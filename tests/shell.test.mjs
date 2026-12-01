@@ -101,6 +101,6 @@ test('sw: fails at once without name, version or precache', () => {
 
 test('hub: the pages and version label come from config.shell', async () => {
   const { PAGES, versionLabel } = await import('../modules/shell/hub.js');
-  assert.deepEqual(PAGES.map((p) => p.id), ['modules', 'shell']);
+  assert.deepEqual(PAGES.map((p) => p.id), ['modules', 'shell', 'breakdown']);
   assert.equal(versionLabel(), 'v0.0.0 · dev build');
 });

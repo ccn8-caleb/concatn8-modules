@@ -24,8 +24,9 @@ time, so the whole copy is always one release.
 The fields a module reads are required, and that module fails on load if one is
 missing: web-core's `prefs` needs the first three, japanese's `dict` needs `dict`
 (see [japanese](../reference/japanese.md#dictjs)), and drive needs `storagePrefix` and
-`drive` (see [drive](../reference/drive.md#settings)), and shell needs `shell` (see
-[shell](../reference/shell.md#settings)).
+`drive` (see [drive](../reference/drive.md#settings)), shell needs `shell` (see
+[shell](../reference/shell.md#settings)), and breakdown needs `storagePrefix` and
+`breakdown` (see [breakdown](../reference/breakdown.md#settings)).
 
 ```js
 export default {
