@@ -6,6 +6,31 @@ number. The minor number only moves for a milestone called out on purpose. 0.x i
 alpha: anything may change between releases, so read the entry before copying a new
 release into an app.
 
+## [0.1.7] — 2026-12-01 — Browser tests once per change
+
+### Added
+
+- **browsers:** `tested.mjs` decides whether a CI run needs the browser tests, so they
+  run once per change instead of on every pull request and push. A push to
+  development always tests, and so does a manual run. A push to master tests only
+  code that hasn't already passed the `browsers` job on development (matched by git
+  tree), so a release merged before development's run finished, or a commit pushed
+  straight to master, is still tested before it deploys. If GitHub's API can't
+  answer, it tests.
+
+### Changed
+
+- CI here runs the browser tests that way: not on pull requests, and on master only
+  when development hasn't already passed the same code.
+
+### Moving an app onto it
+
+Copy the release into `tests/c8/` and, in the deploy workflow, add a `tested` job
+(`actions: read`, runs `node tests/c8/browsers/tested.mjs`, skipped on pull requests),
+make `browsers` need it with `if: needs.tested.outputs.run == 'true'`, and start the
+build job's `if:` with `!cancelled() && !failure() &&` so a skipped `browsers` job
+doesn't stop the deploy. Kanji Nexus's `static.yml` is the reference.
+
 ## [0.1.6] — 2026-12-01 — Browser tests
 
 ### Added

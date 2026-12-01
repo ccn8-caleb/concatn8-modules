@@ -1,7 +1,7 @@
 # browsers
 
-The browser tests every concatn8 app runs in CI: Playwright smoke tests in each engine
-people use, plus a weekly run in real Safari. Source: `modules/browsers/`. Unlike the
+The browser tests every concatn8 app runs in CI, once per change: Playwright smoke
+tests in each engine people use, plus a weekly run in real Safari. Source: `modules/browsers/`. Unlike the
 other modules, it never ships with the site: an app copies it into `tests/c8/`, and
 its settings live in `tests/browsers.json`. How to add it to an app:
 [Testing in browsers](../guides/testing-in-browsers.md).
@@ -22,6 +22,22 @@ requests don't count either, in any engine's wording, nor does an uncaught netwo
 error from a fetch for something not cached yet (Reibun's tokenizer dictionary, which
 downloads on first use). The offline test checks that every page opens; what a page
 can do offline beyond that is in the by-hand checklist.
+
+## When the tests run
+
+They run once per change, to keep CI minutes down. `tested.mjs` decides, in a small
+`tested` job before `browsers`:
+
+| Run | Browser tests |
+| --- | --- |
+| Pull request | Skipped |
+| Push to development | Always |
+| Manual run (workflow_dispatch) | Always |
+| Push to master (a release) | Only if no run of the same workflow on development passed the `browsers` job for the same git tree. A release merged before development's run finished, or a commit pushed straight to master, is tested before it deploys |
+
+Code is matched by tree, not commit, because a merge into master makes a new commit
+with the same files. When GitHub's API can't answer, it tests. The decision is on the
+run's summary page, with a link to the development run it relied on.
 
 ## Browsers
 
@@ -102,6 +118,7 @@ desktop and in the ⋯ sheet on phones).
 | `app-config.mjs` | Reads and checks `tests/browsers.json` |
 | `serve.mjs` | A static server with the apps' MIME types: `node serve.mjs <dir> <port>` |
 | `summary.mjs` | Turns the results into the README table, on the run's summary page |
+| `tested.mjs` | Whether this run needs the tests (above): writes `run=true` or `run=false` to the job's outputs |
 | `safari.mjs` | Real Safari through safaridriver: pages open and start, steps work, the service worker takes control |
 | `package.json` | The Playwright version (`@playwright/test`, exact) |
 
@@ -115,4 +132,6 @@ desktop and in the ⋯ sheet on phones).
 | `C8_BROWSERS_CONFIG` | `tests/browsers.json` | The settings file |
 | `C8_RESULTS` | `browser-results.json` | The JSON results `summary.mjs` reads |
 | `C8_OUTPUT` | `browser-test-results` | Screenshots and traces of failures |
+| `C8_TESTED_BRANCH` | `development` | The branch whose passing runs `tested.mjs` trusts |
+| `C8_TESTED_JOB` | `browsers` | The job that must have passed there |
 | `SAFARIDRIVER_URL` | `http://localhost:4444` | Where `safari.mjs` finds safaridriver |

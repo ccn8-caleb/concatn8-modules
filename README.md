@@ -19,7 +19,7 @@ it on purpose. Why it works this way: decision 002 in `ccn8-caleb/org-philosophy
 | `shell` | The page shell (`hub`): nav, phone tab bar, ⋯ sheet, Data panel frame, version footer | 0.1.4 |
 | `sw` | The service worker (`core`): network first, offline from the cache | 0.1.4 |
 | `breakdown` | The shared half of sentence breakdown: display, connection threads, logic chart, Grammar and Library pages, saved sentences (each app keeps its engine) | 0.1.5 |
-| `browsers` | The browser tests apps run in CI: every page in Chromium, Chrome, Edge, Firefox and WebKit, phone sizes, offline and install, and a weekly real-Safari run. Copied into `tests/c8/`, never the site | 0.1.6 |
+| `browsers` | The browser tests apps run in CI: every page in Chromium, Chrome, Edge, Firefox and WebKit, phone sizes, offline and install, and a weekly real-Safari run. Copied into `tests/c8/`, never the site | 0.1.7 |
 
 ## Try the modules
 

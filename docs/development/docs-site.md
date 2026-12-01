@@ -71,7 +71,8 @@ When build-helpers' docs style changes, copy the change across.
 
 ## Deployment
 
-`.github/workflows/ci.yml` runs the checks on every push and pull request. On `master`
+`.github/workflows/ci.yml` runs the checks on every push and pull request (the browser tests
+only once per change: see [When the tests run](../reference/browsers.md#when-the-tests-run)). On `master`
 it then exports the site and deploys it with GitHub Pages:
 
 ```sh

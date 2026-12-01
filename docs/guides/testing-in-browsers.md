@@ -1,6 +1,6 @@
 # Testing in browsers
 
-Every concatn8 app runs the same browser tests on every push and pull request. They
+Every concatn8 app runs the same browser tests once per change, on development. They
 check that each page opens and works in Chromium, Chrome, Edge, Firefox and WebKit (the
 engine in Safari), at desktop and phone sizes, that every page works offline, and that
 the app can be installed. Real Safari runs once a week on macOS. What each test checks
@@ -30,12 +30,20 @@ the shell, the service worker or the manifest.
    browser-test-results/
    ```
 
-4. Add a `browsers` job to the deploy workflow and make the build job need it, so a
-   page that breaks in one browser never deploys. Kanji Nexus's `static.yml` is the
-   reference: it stamps a copy of the site with `bh static stamp` (so the offline test
-   checks the real precache), installs Playwright from the copy's `package.json`, runs
-   the tests with `C8_SITE` pointing at the copy, and writes the results table to the
-   run's summary page. A built app (Katachi) builds first and serves `dist`.
+4. Add a `tested` job and a `browsers` job to the deploy workflow, and make the build
+   job need `browsers`, so a page that breaks in one browser never deploys. Kanji
+   Nexus's `static.yml` is the reference:
+   - `tested` (skipped on pull requests, `actions: read`) runs
+     `node tests/c8/browsers/tested.mjs`. It says to test on every push to
+     development and on manual runs, and on master only when development hasn't
+     already passed the same code (see [When the tests run](../reference/browsers.md#when-the-tests-run)).
+   - `browsers` needs `tested` and runs only `if: needs.tested.outputs.run == 'true'`.
+     It stamps a copy of the site with `bh static stamp` (so the offline test checks
+     the real precache), installs Playwright from the copy's `package.json`, runs the
+     tests with `C8_SITE` pointing at the copy, and writes the results table to the
+     run's summary page. A built app (Katachi) builds first and serves `dist`.
+   - The build job's `if:` starts with `!cancelled() && !failure() &&`, so a skipped
+     `browsers` job doesn't stop the deploy and a failed one does.
 5. Check the copy in the lint job too: `tools/check-copy.sh tests/c8`.
 6. Add `.github/workflows/safari.yml` for the weekly real-Safari run (Kanji Nexus's is
    the reference).
