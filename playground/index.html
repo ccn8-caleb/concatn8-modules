@@ -24,6 +24,7 @@
 <body>
   <h1 data-ja="モジュールの遊び場" data-en="Modules playground"></h1>
   <p class="panel-note"><span data-ja="concatn8-modules" data-en="concatn8-modules"></span> <output id="version"></output></p>
+  <p><a href="shell.html" data-ja="ページの枠組み（shell と sw）→" data-en="The page shell (shell and sw) →"></a></p>
 
   <section id="theme-demo">
     <h2>theme</h2>
@@ -72,6 +73,33 @@
       <input id="kana" value="カタカナ・ひらがな" aria-label="kana">
       <output id="kana-out"></output>
     </div>
+  </section>
+
+  <section id="japanese">
+    <h2>japanese</h2>
+    <p class="panel-note" data-ja="ローマ字はかなに。IMEで変換すると、変換前のかなが読みになります。辞書の見本: 構造・構える・生物・日本・日々" data-en="Romaji becomes kana. Convert with an IME and the kana before conversion becomes the reading. Sample dictionary words: 構造, 構える, 生物, 日本, 日々"></p>
+    <div class="row">
+      <input id="kana-input" aria-label="reading" data-placeholder-ja="よみ（romaji OK）" data-placeholder-en="Reading (romaji OK)">
+      <input id="kana-on" aria-label="on-yomi" data-placeholder-ja="音読み（カタカナ）" data-placeholder-en="On-yomi (katakana)">
+    </div>
+    <div class="row">
+      <input id="ime-word" aria-label="word" data-placeholder-ja="単語（IMEで入力）" data-placeholder-en="Word (type with an IME)" value="生物">
+      <button type="button" class="tb-btn primary" id="dict-go" data-ja="辞書で引く" data-en="Look up"></button>
+    </div>
+    <p><output id="ime-out"></output></p>
+    <p><output id="dict-out"></output></p>
+  </section>
+
+  <section id="drive">
+    <h2>drive</h2>
+    <p class="panel-note" data-ja="同期の判断：前回の同期時・この端末・Driveの内容を変えてみてください。" data-en="The sync decision: change what both sides had at the last sync, this device and Drive."></p>
+    <div class="row">
+      <label><span data-ja="前回の同期" data-en="Last sync"></span><br><input id="sync-base" aria-label="last sync" data-placeholder-ja="前回の同期（空＝初回）" data-placeholder-en="Last sync (empty: never)" value="A"></label>
+      <label><span data-ja="この端末" data-en="This device"></span><br><input id="sync-local" aria-label="this device" data-placeholder-ja="この端末" data-placeholder-en="This device" value="A"></label>
+      <label><span data-ja="Drive" data-en="Drive"></span><br><input id="sync-remote" aria-label="Drive" data-placeholder-ja="Drive（空＝ファイルなし）" data-placeholder-en="Drive (empty: no file)" value="B"></label>
+    </div>
+    <p><output id="sync-out"></output></p>
+    <p><output id="drive-out"></output></p>
   </section>
 
   <section id="icons">

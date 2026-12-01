@@ -21,7 +21,11 @@ time, so the whole copy is always one release.
 ## Fill in the app's settings
 
 `site/js/c8/config.js` is the app's own file: copying a new release never touches it.
-Every field is required, and `prefs` fails on load if one is missing.
+The fields a module reads are required, and that module fails on load if one is
+missing: web-core's `prefs` needs the first three, japanese's `dict` needs `dict`
+(see [japanese](../reference/japanese.md#dictjs)), and drive needs `storagePrefix` and
+`drive` (see [drive](../reference/drive.md#settings)), and shell needs `shell` (see
+[shell](../reference/shell.md#settings)).
 
 ```js
 export default {
@@ -72,6 +76,21 @@ every page, in this order, before the app's other stylesheets:
 Keep app-only styles in the app's own stylesheets, never in a copy of the theme. An app
 built with a bundler, like Katachi, can `@import` `tokens.css` from its own stylesheet
 instead; the bundler then takes the font along.
+
+## Use the service worker
+
+Copy `sw` in. The app's `sw.js`, at the site root, keeps the two lines
+`bh static stamp` fills in at deploy and hands them to the shared core:
+
+```js
+const VERSION = 'dev';
+const PRECACHE = [];
+importScripts('js/c8/sw/core.js');
+c8ServiceWorker({ name: 'reibun', version: VERSION, precache: PRECACHE });
+```
+
+Keep `name` as the cache prefix the app used before, so an update clears the old caches
+([sw](../reference/sw.md)).
 
 ## Check the copy in CI
 

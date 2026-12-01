@@ -14,19 +14,21 @@ Why it works this way: decision 002 in `ccn8-caleb/org-philosophy`
 | --- | --- | --- |
 | [web-core](reference/web-core.md) | `util`, `pwa` (install and offline), `prefs` (language and theme), `ui` (toast, menus, modals, tooltips, IME-safe inputs), `icons` | 0.1.0 |
 | [theme](reference/theme.md) | The font, design tokens and shared components, with a small `brand.css` per app so each one looks slightly different | 0.1.1 |
-| Japanese text | Kana conversion, Japanese input, dictionary lookup | Planned |
-| Drive sync | Google sign-in and file access | Planned |
+| [japanese](reference/japanese.md) | Kana input, IME reading capture, JMdict lookups | 0.1.2 |
+| [drive](reference/drive.md) | Google sign-in, files in the app's hidden Drive folder, the three-way sync decision | 0.1.3 |
+| [shell](reference/shell.md) | The page shell: nav, phone tab bar, ⋯ sheet, Data panel frame, version footer | 0.1.4 |
+| [sw](reference/sw.md) | The service worker: network first, offline from the cache | 0.1.4 |
 | Sentence breakdown | Reibun and Avalon's engine and pages | Planned |
 
 ## Who uses what
 
 | App | Modules | Its own settings |
 | --- | --- | --- |
-| Reibun | web-core, theme | `site/js/c8/config.js`, `site/css/brand.css` |
-| Kanji Nexus | web-core, theme | `site/js/c8/config.js`, `site/css/brand.css` |
-| Avalon | web-core (English first), theme | `site/js/c8/config.js`, `site/css/brand.css` |
-| Shaberi | web-core's `prefs`, `pwa` and `util`; keeps its own icons and theme | `site/js/c8/config.js` |
-| Katachi | theme's `tokens.css` only (built with Vite, its own components) | `src/brand.css` |
+| Reibun | web-core, theme, japanese (`dict`), shell, sw | `site/js/c8/config.js`, `site/css/brand.css` |
+| Kanji Nexus | web-core, theme, japanese, drive, shell, sw | `site/js/c8/config.js`, `site/css/brand.css` |
+| Avalon | web-core (English first), theme, shell, sw | `site/js/c8/config.js`, `site/css/brand.css` |
+| Shaberi | web-core's `prefs`, `pwa` and `util`, sw; keeps its own icons, theme and page layout | `site/js/c8/config.js` |
+| Katachi | theme's `tokens.css` and drive's `auth` and `files` (built with Vite, its own components and merge) | `src/c8/config.js`, `src/brand.css` |
 
 ## Try them
 
