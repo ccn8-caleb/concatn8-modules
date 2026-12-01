@@ -19,7 +19,7 @@ Why it works this way: decision 002 in `ccn8-caleb/org-philosophy`
 | [shell](reference/shell.md) | The page shell: nav, phone tab bar, ⋯ sheet, Data panel frame, version footer | 0.1.4 |
 | [sw](reference/sw.md) | The service worker: network first, offline from the cache | 0.1.4 |
 | [breakdown](reference/breakdown.md) | The shared half of sentence breakdown: display, connection threads, logic chart, Grammar and Library pages, saved sentences. Each app keeps its engine | 0.1.5 |
-| [browsers](reference/browsers.md) | The browser tests apps run in CI: every page in Chromium, Chrome, Edge, Firefox and WebKit, phone sizes, offline and install, and a weekly real-Safari run. Copied into `tests/c8/`, never the site | 0.1.8 |
+| [browsers](reference/browsers.md) | The browser tests apps run in CI: every page in Chromium, Chrome, Edge, Firefox and WebKit, phone sizes, offline and install, and a weekly real-Safari run. Copied into `tests/c8/`, never the site | 0.1.9 |
 
 ## Who uses what
 

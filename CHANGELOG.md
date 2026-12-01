@@ -6,6 +6,29 @@ number. The minor number only moves for a milestone called out on purpose. 0.x i
 alpha: anything may change between releases, so read the entry before copying a new
 release into an app.
 
+## [0.1.9] — 2026-12-01 — Main features tested offline
+
+### Changed
+
+- **browsers:** the offline test now uses each page with steps once online, then runs
+  the same steps again with the network off, so it checks that a page's main feature
+  works offline and not only that the page opens. Between the two passes it clears
+  `localStorage` and `sessionStorage`, so steps like a language toggle or starting a
+  drill work the second time; the service worker's cache stays. A page whose steps
+  need the network sets `"offlineSteps": false` and only has to open offline.
+- The Firefox message "ServiceWorker intercepted the request and encountered an
+  unexpected error", which 0.1.6 counted as a failed request, is explained: Firefox
+  logs it when a page is left while a worker is still loading a file through the
+  service worker: Avalon's Grammar page starts the language model to highlight its
+  examples, and the test moved on as soon as the cards showed. Breakdown works offline
+  in Firefox, which the new offline steps check.
+
+### Moving an app onto it
+
+Copy it in with `tools/vendor.sh tests/c8`. Every page's steps now also run offline:
+if one needs the network, add `"offlineSteps": false` to that page in
+`tests/browsers.json`. Reibun, Avalon, Shaberi and Kanji Nexus need none.
+
 ## [0.1.8] — 2026-12-01 — Deploy after a tested release
 
 ### Fixed

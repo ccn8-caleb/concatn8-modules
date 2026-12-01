@@ -12,7 +12,7 @@ its settings live in `tests/browsers.json`. How to add it to an app:
 | --- | --- |
 | `open <page>` | The page loads, its `ready` selector appears, and nothing throws or logs an error |
 | `use <page>` | The page's `steps` (type, click, see a result) all work, with no errors |
-| `offline` | After one visit to the first page, every page opens again with the network off, from the service worker's cache |
+| `offline` | After one visit to the first page and one use of each page that has steps, every page opens again with the network off, from the service worker's cache, and its steps work again |
 | `install` | The manifest has a name, a start URL, a standalone display and 192 and 512 px icons that load, and a service worker is active. Chromium-based browsers only: Firefox and Safari don't install from the manifest |
 
 Errors are uncaught exceptions, unhandled rejections and `console.error` messages. A
@@ -20,8 +20,17 @@ request to another site that fails (the hosted app picker, Google) doesn't count
 isn't the app's file, and the test runner's network may not reach it. Offline, failed
 requests don't count either, in any engine's wording, nor does an uncaught network
 error from a fetch for something not cached yet (Reibun's tokenizer dictionary, which
-downloads on first use). The offline test checks that every page opens; what a page
-can do offline beyond that is in the by-hand checklist.
+downloads on first use). The offline test uses each page with steps once online, as a
+person would, clears `localStorage` and `sessionStorage` (so a language toggle or a
+started drill starts over; the service worker's cache stays), then opens every page
+offline and runs its steps again. That is what checks a page's main feature works
+offline (Breakdown in Reibun and Avalon). A page whose steps can't work offline sets
+`"offlineSteps": false` and only has to open.
+
+Firefox logs "ServiceWorker intercepted the request and encountered an unexpected
+error" when a page is left while one of its workers is still loading a file through
+the service worker, because the load is cancelled. It counts as a failed request, not
+an error: the offline steps are what show the file loads when the page waits for it.
 
 ## When the tests run
 
@@ -86,8 +95,9 @@ Vivaldi and Samsung Internet are Chromium-based, so the Chromium rows cover them
 | `pages[].ready` | required | A CSS selector that appears once the page's script has run |
 | `pages[].readyTimeout` | 30000 | How long to wait for it, in ms |
 | `pages[].steps` | none | What to do on the page (below) |
+| `pages[].offlineSteps` | `true` | `false` when the steps need the network: offline, the page only has to open |
 | `offline` | `true` | `false` for an app without a service worker: no offline test, and the install test doesn't look for one |
-| `precache` | `true` | `false` when the served site isn't stamped (its service worker caches pages as they're visited): the offline test visits each page first |
+| `precache` | `true` | `false` when the served site isn't stamped (its service worker caches pages as they're visited): the offline test visits each page first, not only those with steps |
 | `install` | `true` | `false` for a site that isn't an app (no manifest) |
 | `ignoreErrors` | none | Regular expressions for error messages that don't count. Say why in the commit |
 | `known` | none | Known problems, reported as ⚠️ instead of failing: `{ "firefox": { "offline": "why" } }`. A known problem that starts passing fails the run, so the entry gets removed |
