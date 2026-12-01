@@ -1,70 +1,7 @@
-/* Copied from Reibun 0.2.9 so the playground looks like the apps. It moves into
-   web-core as the shared theme in a later release; until then, don't edit it here. */
-
-/* Shared theme and components for every Kanji Nexus page.
-   Page-specific styles live in css/<page>.css. */
-
-/* Latin letters, digits and punctuation always come from Inter (bundled, OFL; see
-   fonts/inter-LICENSE.txt) so English and numbers look the same on every device.
-   Japanese comes from the platform's best Japanese font. */
-@font-face {
-  font-family: 'Nexus Latin';
-  src: url('../fonts/inter-latin.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2010-2027, U+2030-203A,
-    U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+2248, U+2260, U+2264-2265;
-}
-
-:root {
-  --bg-page: #f8fafc;
-  --bg-surface: #ffffff;
-  --bg-elevated: #f1f5f9;
-  --node-bg: #ffffff;
-  --grid-dot: #cbd5e1;
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --border-color: #e2e8f0;
-  --accent-primary: #2563eb;
-  --accent-secondary: #10b981;
-  --accent-purple: #8b5cf6;
-  --accent-amber: #f59e0b;
-  --danger: #ef4444;
-  --edge-solid: #94a3b8;
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
-  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.12);
-  --shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.18);
-  --header-h: 54px;
-  /* Header height including the notch / status-bar inset on phones. */
-  --header-total: calc(var(--header-h) + env(safe-area-inset-top, 0px));
-  /* Bottom tab bar height (0 on desktop, set in the phone media query). */
-  --tabbar-h: 0px;
-  --kb-offset: 0px;
-  --font: 'Nexus Latin', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Noto Sans CJK JP', 'Yu Gothic UI',
-    'Yu Gothic', Meiryo, system-ui, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
-}
-
-[data-theme="dark"] {
-  --bg-page: #0b1120;
-  --bg-surface: #0f172a;
-  --bg-elevated: #1e293b;
-  --node-bg: #1e293b;
-  --grid-dot: #1e293b;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --border-color: #334155;
-  --accent-primary: #3b82f6;
-  --accent-secondary: #10b981;
-  --accent-purple: #a78bfa;
-  --accent-amber: #fbbf24;
-  --danger: #f87171;
-  --edge-solid: #475569;
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.6);
-}
+/* concatn8 family theme, part 2: header, hub navigation, buttons, menus, dialogs,
+   toasts and the phone layout shared by every concatn8 app. Part of concatn8-modules
+   (theme); never edit an app's copy. Load tokens.css first and the app's css/brand.css
+   after (see tokens.css). App-only styles live in the app's own css/ files. */
 
 * {
   box-sizing: border-box;
@@ -110,7 +47,8 @@ body {
   right: 0;
   height: var(--header-total);
   padding-top: env(safe-area-inset-top, 0px) !important;
-  background: var(--bg-surface);
+  /* The app's emblem gradient as a thin stripe along the bottom edge. */
+  background: var(--brand-emblem, none) bottom / 100% 2px no-repeat, var(--bg-surface);
   border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
@@ -195,7 +133,7 @@ body {
 .hub-pill.active {
   background: var(--accent-primary);
   color: #ffffff;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.32);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--accent-primary) 32%, transparent);
   pointer-events: none;
 }
 @media (max-width: 640px) {
@@ -245,7 +183,7 @@ body {
   filter: brightness(1.08);
 }
 .tb-btn.active {
-  background: rgba(37, 99, 235, 0.12);
+  background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
   border-color: var(--accent-primary);
   color: var(--accent-primary);
 }
@@ -485,7 +423,7 @@ details[open] > summary.field-label::before {
 .toast-action {
   border: none;
   background: transparent;
-  color: #93c5fd;
+  color: color-mix(in srgb, var(--accent-primary) 45%, #ffffff);
   font: inherit;
   font-weight: 800;
   padding: 4px 2px;
@@ -683,7 +621,7 @@ kbd,
 .search-field:focus-within {
   border-color: var(--accent-primary);
   background: var(--bg-surface);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 15%, transparent);
 }
 .search-field input {
   flex: 1;
