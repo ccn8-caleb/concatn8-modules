@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>concatn8 modules playground</title>
-  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="../modules/theme/tokens.css">
+  <link rel="stylesheet" href="../modules/theme/base.css">
+  <style id="brand"></style>
   <style>
     body { padding: 16px; max-width: 760px; margin: 0 auto; }
     section { margin: 24px 0; }
@@ -16,11 +18,32 @@
     .icons div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.75rem; }
     output { font-family: ui-monospace, monospace; }
     input { font-size: 1rem; padding: 6px 8px; }
+    #theme-demo #top-bar { position: static; border-radius: 12px; margin-bottom: 12px; }
   </style>
 </head>
 <body>
   <h1 data-ja="モジュールの遊び場" data-en="Modules playground"></h1>
   <p class="panel-note"><span data-ja="concatn8-modules" data-en="concatn8-modules"></span> <output id="version"></output></p>
+
+  <section id="theme-demo">
+    <h2>theme</h2>
+    <p class="panel-note" data-ja="アプリを選ぶと、そのアプリの brand.css の色になります。" data-en="Pick an app to see its brand.css colours."></p>
+    <div class="row" id="brands" role="radiogroup" aria-label="App"></div>
+    <header id="top-bar">
+      <div class="brand-group"><strong class="brand-title" id="brand-name"></strong></div>
+      <nav class="hub-nav">
+        <a class="hub-pill active" href="#theme-demo" data-ja="練習" data-en="Practice"></a>
+        <a class="hub-pill" href="#theme-demo" data-ja="一覧" data-en="Library"></a>
+      </nav>
+    </header>
+    <div class="row">
+      <button type="button" class="tb-btn primary" data-ja="保存" data-en="Save"></button>
+      <button type="button" class="tb-btn active" data-ja="選択中" data-en="Selected"></button>
+      <button type="button" class="tb-btn" data-ja="通常" data-en="Plain"></button>
+      <label class="search-field"><input type="search" data-placeholder-ja="検索" data-placeholder-en="Search" aria-label="search"></label>
+    </div>
+    <p><output id="brand-css"></output></p>
+  </section>
 
   <section id="prefs">
     <h2>prefs</h2>

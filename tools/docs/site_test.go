@@ -157,6 +157,8 @@ func TestPlayground(t *testing.T) {
 		{"/playground/playground.js", 200, "text/javascript"},
 		{"/modules/web-core/prefs.js", 200, "text/javascript"},
 		{"/modules/config.js", 200, "text/javascript"},
+		{"/modules/theme/tokens.css", 200, "text/css"},
+		{"/modules/theme/inter-latin.woff2", 200, "font/woff2"},
 		{"/modules/nope.js", 404, ""},
 		{"/modules/../go.mod", 404, ""},
 	} {

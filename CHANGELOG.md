@@ -6,6 +6,40 @@ number. The minor number only moves for a milestone called out on purpose. 0.x i
 alpha: anything may change between releases, so read the entry before copying a new
 release into an app.
 
+## [0.1.1] — 2026-12-01 — Family theme
+
+### Added
+
+- **theme:** the shared look of the concatn8 apps, taken from Reibun 0.2.10's
+  `base.css` (the same as Avalon's, and Kanji Nexus's without its map and Anki import
+  styles). `tokens.css` holds the Inter font and the design tokens and `base.css` the
+  shared components. An app with its own components, like Katachi, can take only
+  `tokens.css`.
+- **Per-app identity:** each app's own `css/brand.css` sets `--brand` (its accent, which
+  also faintly tints the page) and `--brand-emblem` (a thin stripe under the header in
+  its app picker emblem's gradient). Without it, the accent is concatn8 blue.
+- **Playground:** a theme section that switches between the apps' brand colours.
+
+### Changed
+
+- The theme's font is now called `'concatn8 Latin'` (it was `'Nexus Latin'`). It's the
+  same Inter file.
+- Accent tints (the active tab's shadow, the selected button, the search focus ring, the
+  toast's action) come from the accent instead of a fixed blue.
+- `vendor.sh` copies every file in a module (CSS and fonts too). Naming a module now adds
+  it to the modules already copied instead of replacing them. It writes a starting
+  `config.js` only when a copied module has JavaScript.
+- `check-copy.sh` reports stray files of any type, not only `.js`. **Apps:** copy the new
+  `tools/check-copy.sh` into the app.
+
+### Moving an app onto the theme
+
+1. `tools/vendor.sh <app>/site/js/c8 theme`.
+2. On every page, replace `css/base.css` with `js/c8/theme/tokens.css`,
+   `js/c8/theme/base.css` and `css/brand.css` (in that order).
+3. Write `css/brand.css`, move any app-only styles out of the old `base.css` into the
+   app's own stylesheets, then delete `css/base.css` and `fonts/inter-*`.
+
 ## [0.1.0] — 2026-12-01 — Web core
 
 The first shared module: the browser helpers every concatn8 app had its own copy of.

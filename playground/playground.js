@@ -59,3 +59,35 @@ for (const name of iconNames()) {
   grid.appendChild(cell);
 }
 hydrateIcons();
+
+// theme: each app's css/brand.css, copied here so the apps can be compared side by side.
+const BRANDS = {
+  'Kanji Nexus': { light: '#2563eb', dark: '#3b82f6', emblem: ['#3b82f6', '#1e40af'] },
+  Reibun: { light: '#0369a1', dark: '#0284c7', emblem: ['#0ea5e9', '#0369a1'] },
+  Avalon: { light: '#7c3aed', dark: '#8b5cf6', emblem: ['#7c3aed', '#4c1d95'] },
+  Katachi: { light: '#047857', dark: '#059669', emblem: ['#10b981', '#047857'] },
+  'No brand.css': null,
+};
+const brandCss = (b) =>
+  b
+    ? `:root { --brand: ${b.light}; --brand-emblem: linear-gradient(90deg, ${b.emblem.join(', ')}); }\n` +
+      `[data-theme="dark"] { --brand: ${b.dark}; }`
+    : '';
+function pickBrand(name) {
+  $('brand').textContent = brandCss(BRANDS[name]);
+  $('brand-css').textContent = brandCss(BRANDS[name]) || '(theme defaults)';
+  $('brand-name').textContent = name;
+  for (const b of $('brands').children) b.setAttribute('aria-checked', String(b.dataset.brand === name));
+  for (const b of $('brands').children) b.classList.toggle('active', b.dataset.brand === name);
+}
+for (const name of Object.keys(BRANDS)) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'tb-btn';
+  b.role = 'radio';
+  b.dataset.brand = name;
+  b.textContent = name;
+  b.addEventListener('click', () => pickBrand(name));
+  $('brands').append(b);
+}
+pickBrand('Kanji Nexus');

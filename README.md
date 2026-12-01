@@ -13,11 +13,10 @@ it on purpose. Why it works this way: decision 002 in `ccn8-caleb/org-philosophy
 | Module | What's in it | Status |
 |---|---|---|
 | `web-core` | `util`, `pwa` (install and offline), `prefs` (language and theme), `ui` (toast, menus, modals, tooltips, IME-safe inputs), `icons` | 0.1.0 |
+| `theme` | The font, design tokens and shared components (CSS), with a small `brand.css` per app | 0.1.1 |
 | Japanese text | Kana conversion, Japanese input, dictionary lookup | Planned |
 | Drive sync | Google sign-in and file access | Planned |
 | Sentence breakdown | Reibun and Avalon's engine and pages | Planned |
-
-The theme (`base.css`) joins `web-core` in a later release.
 
 ## Try the modules
 

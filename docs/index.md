@@ -1,7 +1,7 @@
 # concatn8-modules
 
-Shared web modules for the concatn8 apps: Kanji Nexus, Reibun, Avalon, Shaberi and, in
-time, Katachi. Each module is plain ES modules with no build step. An app takes a copy
+Shared web modules for the concatn8 apps: Kanji Nexus, Reibun, Avalon, Shaberi and
+Katachi. Each module is plain ES modules with no build step. An app takes a copy
 of a released version, so it keeps working offline and only changes when someone updates
 it on purpose.
 
@@ -13,20 +13,20 @@ Why it works this way: decision 002 in `ccn8-caleb/org-philosophy`
 | Module | What's in it | Status |
 | --- | --- | --- |
 | [web-core](reference/web-core.md) | `util`, `pwa` (install and offline), `prefs` (language and theme), `ui` (toast, menus, modals, tooltips, IME-safe inputs), `icons` | 0.1.0 |
+| [theme](reference/theme.md) | The font, design tokens and shared components, with a small `brand.css` per app so each one looks slightly different | 0.1.1 |
 | Japanese text | Kana conversion, Japanese input, dictionary lookup | Planned |
 | Drive sync | Google sign-in and file access | Planned |
 | Sentence breakdown | Reibun and Avalon's engine and pages | Planned |
-
-The theme (`base.css`) joins web-core in a later release.
 
 ## Who uses what
 
 | App | Modules | Its own settings |
 | --- | --- | --- |
-| Reibun | web-core | `site/js/c8/config.js` |
-| Kanji Nexus | web-core | `site/js/c8/config.js` |
-| Avalon | web-core (English first) | `site/js/c8/config.js` |
-| Shaberi | web-core's `prefs`, `pwa` and `util`; keeps its own icons | `site/js/c8/config.js` |
+| Reibun | web-core, theme | `site/js/c8/config.js`, `site/css/brand.css` |
+| Kanji Nexus | web-core, theme | `site/js/c8/config.js`, `site/css/brand.css` |
+| Avalon | web-core (English first), theme | `site/js/c8/config.js`, `site/css/brand.css` |
+| Shaberi | web-core's `prefs`, `pwa` and `util`; keeps its own icons and theme | `site/js/c8/config.js` |
+| Katachi | theme's `tokens.css` only (built with Vite, its own components) | `src/brand.css` |
 
 ## Try them
 
