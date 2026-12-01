@@ -6,6 +6,40 @@ number. The minor number only moves for a milestone called out on purpose. 0.x i
 alpha: anything may change between releases, so read the entry before copying a new
 release into an app.
 
+## [0.1.6] — 2026-12-01 — Browser tests
+
+### Added
+
+- **browsers:** the browser tests every app runs in CI (Playwright): each page opens
+  without errors, its main actions work, every page works offline, and the app
+  installs, in Chromium, Chrome, Edge, Firefox and WebKit, at desktop size and as an
+  Android phone and an iPhone. `summary.mjs` turns the results into the README's
+  browser table on the run's summary page, and `safari.mjs` runs the pages in real
+  Safari through safaridriver for a weekly macOS job. An app copies it into
+  `tests/c8/` (never the site) and describes its pages in `tests/browsers.json`.
+- CI runs the browser tests on the playground (`tests/browsers.json` here), and the
+  docs site deploys only when they pass. A weekly workflow runs the playground in real
+  Safari.
+- Guide: testing in browsers, with a by-hand checklist for real phones.
+
+### Changed
+
+- `vendor.sh` with no module names copies every module except `browsers`, which goes
+  in its own folder, and it copies only files (not an installed `node_modules`).
+- `check-copy.sh` ignores installed packages (`node_modules`), so a copy of the browser
+  tests that has been run locally still checks clean. Apps should take the new copy.
+- The docs site leaves `node_modules` out of the export.
+
+### Moving an app onto it
+
+1. `tools/vendor.sh <app>/tests/c8 browsers`, and copy `tools/check-copy.sh` in again.
+2. Write `tests/browsers.json` (see the browsers reference) and ignore
+   `tests/c8/browsers/node_modules/`, `browser-results.json` and
+   `browser-test-results/`.
+3. Add the `browsers` job to the deploy workflow, make the build need it, check
+   `tests/c8` in the lint job, and add the weekly `safari.yml` (see the guide, testing
+   in browsers).
+
 ## [0.1.5] — 2026-12-01 — Sentence breakdown
 
 ### Added

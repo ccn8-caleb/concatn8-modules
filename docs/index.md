@@ -19,16 +19,17 @@ Why it works this way: decision 002 in `ccn8-caleb/org-philosophy`
 | [shell](reference/shell.md) | The page shell: nav, phone tab bar, ⋯ sheet, Data panel frame, version footer | 0.1.4 |
 | [sw](reference/sw.md) | The service worker: network first, offline from the cache | 0.1.4 |
 | [breakdown](reference/breakdown.md) | The shared half of sentence breakdown: display, connection threads, logic chart, Grammar and Library pages, saved sentences. Each app keeps its engine | 0.1.5 |
+| [browsers](reference/browsers.md) | The browser tests apps run in CI: every page in Chromium, Chrome, Edge, Firefox and WebKit, phone sizes, offline and install, and a weekly real-Safari run. Copied into `tests/c8/`, never the site | 0.1.6 |
 
 ## Who uses what
 
 | App | Modules | Its own settings |
 | --- | --- | --- |
-| Reibun | web-core, theme, japanese (`dict`), shell, sw, breakdown | `site/js/c8/config.js`, `site/css/brand.css` |
-| Kanji Nexus | web-core, theme, japanese, drive, shell, sw | `site/js/c8/config.js`, `site/css/brand.css` |
-| Avalon | web-core (English first), theme, shell, sw, breakdown | `site/js/c8/config.js`, `site/css/brand.css` |
-| Shaberi | web-core's `prefs`, `pwa` and `util`, sw; keeps its own icons, theme and page layout | `site/js/c8/config.js` |
-| Katachi | theme's `tokens.css` and drive's `auth` and `files` (built with Vite, its own components and merge) | `src/c8/config.js`, `src/brand.css` |
+| Reibun | web-core, theme, japanese (`dict`), shell, sw, breakdown, browsers | `site/js/c8/config.js`, `site/css/brand.css`, `tests/browsers.json` |
+| Kanji Nexus | web-core, theme, japanese, drive, shell, sw, browsers | `site/js/c8/config.js`, `site/css/brand.css` |
+| Avalon | web-core (English first), theme, shell, sw, breakdown, browsers | `site/js/c8/config.js`, `site/css/brand.css` |
+| Shaberi | web-core's `prefs`, `pwa` and `util`, sw, browsers; keeps its own icons, theme and page layout | `site/js/c8/config.js` |
+| Katachi | theme's `tokens.css`, drive's `auth` and `files`, and browsers (built with Vite, its own components and merge) | `src/c8/config.js`, `src/brand.css` |
 
 ## Try them
 

@@ -1,0 +1,61 @@
+{
+  "site": ".",
+  "precache": false,
+  "install": false,
+  "pages": [
+    {
+      "path": "playground/shell.html",
+      "ready": "#nexus-hub-controls button",
+      "steps": [
+        {
+          "click": "#hub-btn-data",
+          "only": "desktop"
+        },
+        {
+          "click": "#hub-tab-more",
+          "only": "phone"
+        },
+        {
+          "click": "[data-more='data']",
+          "only": "phone"
+        },
+        {
+          "see": "#hub-data-panel.open"
+        }
+      ]
+    },
+    {
+      "path": "playground/index.html",
+      "ready": "#version:not(:empty)",
+      "steps": [
+        {
+          "click": "#lang"
+        },
+        {
+          "see": "html[lang='en']"
+        },
+        {
+          "fill": "#kana",
+          "text": "カタカナ"
+        },
+        {
+          "see": "#kana-out",
+          "text": "かたかな"
+        }
+      ]
+    },
+    {
+      "path": "playground/breakdown.html",
+      "ready": "#nexus-hub-controls button",
+      "steps": [
+        {
+          "see": "#bd-out .sentence-line"
+        },
+        {
+          "see": "#bd-out .pattern-chip",
+          "min": 1
+        }
+      ]
+    }
+  ]
+}

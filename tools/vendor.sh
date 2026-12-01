@@ -5,7 +5,9 @@
 #
 # Named modules are added; every module already in the target is refreshed too, so
 # the whole copy is always one release. With no names and no copy yet, every module
-# is copied. Writes:
+# is copied, except the browser tests, which go in a folder of their own:
+#
+#   tools/vendor.sh <app>/tests/c8 browsers Writes:
 #   <target>/<module>/*      the module files (JS, CSS, fonts), never edited in the app
 #   <target>/version.js      the release they came from
 #   <target>/SHA256SUMS      a checksum per copied file, for tools/check-copy.sh
@@ -25,7 +27,9 @@ src="$root/modules"
 if [ -f "$target/SHA256SUMS" ] || [ $# -gt 0 ]; then
   mapfile -t mods < <({ [ -f "$target/SHA256SUMS" ] && grep -o ' [^ /]*/' "$target/SHA256SUMS" | tr -d ' /'; printf '%s\n' "$@"; } | sed '/^$/d' | sort -u)
 else
-  mapfile -t mods < <(cd "$src" && find . -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort)
+  # Every browser module; the browser tests (browsers) are copied only when named, into
+  # their own folder (tests/c8), so they never ship with the site.
+  mapfile -t mods < <(cd "$src" && find . -mindepth 1 -maxdepth 1 -type d ! -name browsers -printf '%f\n' | sort)
 fi
 
 for m in "${mods[@]}"; do
@@ -36,7 +40,7 @@ mkdir -p "$target"
 for m in "${mods[@]}"; do
   rm -rf "${target:?}/$m"
   mkdir -p "$target/$m"
-  cp "$src/$m"/* "$target/$m/"
+  find "$src/$m" -maxdepth 1 -type f -exec cp {} "$target/$m/" \;
 done
 cp "$src/version.js" "$target/version.js"
 
