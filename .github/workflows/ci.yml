@@ -1,6 +1,10 @@
 # Branches: feature branches → development (checked) → master (the release).
-# Every push and pull request runs the tests, which include the release rules
-# (changelog entry for the version, module import boundaries, copy tools).
+# Every push and pull request runs the checks: the module tests (which include
+# the release rules: changelog entry for the version, module import boundaries,
+# copy tools) and the docs server's tests (which export the whole docs site and
+# fail on any broken link or anchor). Pushes to master also deploy the docs
+# site, with the playground, to https://modules-docs.concatn8.com.
+# How the site works: docs/development/docs-site.md
 name: CI
 
 on:
@@ -10,6 +14,7 @@ on:
     branches: ["master", "development"]
   workflow_dispatch:
 
+# Read-only by default. Only the deploy job can write to Pages (see below).
 permissions:
   contents: read
 
@@ -27,3 +32,62 @@ jobs:
         run: bash -n tools/*.sh
       - name: Tests
         run: node --test tests/*.test.mjs
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Docs site checks
+        run: |
+          unformatted=$(gofmt -l tools)
+          if [ -n "$unformatted" ]; then
+            echo "::error::These files need gofmt: $unformatted"
+            exit 1
+          fi
+          go vet ./...
+          go test ./...
+
+  # Export the docs site as static files and package it as the Pages artifact.
+  build:
+    needs: test
+    # Only master is ever deployed; development and PRs stop after the checks.
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      # Asset URLs carry the commit SHA so Cloudflare and browsers never mix
+      # two deploys' stylesheets and pages.
+      - name: Export site
+        run: |
+          go run ./tools/docs -export _site -cname modules-docs.concatn8.com \
+            -asset-version "${GITHUB_SHA::12}" -build-date "$(git log -1 --format=%cs)"
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./_site
+
+  # Deploy in its own job: deploy-pages can miss an artifact uploaded moments
+  # earlier in the same job (actions/deploy-pages#451). "Re-run failed jobs"
+  # then retries only this job.
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

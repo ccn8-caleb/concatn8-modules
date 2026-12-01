@@ -1,0 +1,48 @@
+# concatn8-modules
+
+Shared web modules for the concatn8 apps: Kanji Nexus, Reibun, Avalon, Shaberi and, in
+time, Katachi. Each module is plain ES modules with no build step. An app takes a copy
+of a released version, so it keeps working offline and only changes when someone updates
+it on purpose.
+
+Why it works this way: decision 002 in `ccn8-caleb/org-philosophy`
+(`docs/decisions/002-keep-shared-web-modules-in-one-repository.md`).
+
+## Modules
+
+| Module | What's in it | Status |
+| --- | --- | --- |
+| [web-core](reference/web-core.md) | `util`, `pwa` (install and offline), `prefs` (language and theme), `ui` (toast, menus, modals, tooltips, IME-safe inputs), `icons` | 0.1.0 |
+| Japanese text | Kana conversion, Japanese input, dictionary lookup | Planned |
+| Drive sync | Google sign-in and file access | Planned |
+| Sentence breakdown | Reibun and Avalon's engine and pages | Planned |
+
+The theme (`base.css`) joins web-core in a later release.
+
+## Who uses what
+
+| App | Modules | Its own settings |
+| --- | --- | --- |
+| Reibun | web-core | `site/js/c8/config.js` |
+| Kanji Nexus | web-core | `site/js/c8/config.js` |
+| Avalon | web-core (English first) | `site/js/c8/config.js` |
+| Shaberi | web-core's `prefs`, `pwa` and `util`; keeps its own icons | `site/js/c8/config.js` |
+
+## Try them
+
+The [playground](/playground/) runs every module on its own, outside any app. It runs
+on this site, and from a checkout:
+
+```sh
+python3 -m http.server 8765    # then open http://localhost:8765/playground/
+node --test tests/*.test.mjs   # what CI runs
+```
+
+## Where to next
+
+- **Use the modules in an app:** [Adding the modules to an app](guides/adding-to-an-app.md).
+- **Change a module:** [Releasing](guides/releasing.md), then copy the release into each app.
+- **What each module exports:** [web-core](reference/web-core.md).
+- **This site:** [Docs site](development/docs-site.md).
+- **Decisions about the modules:** [Decision records](decisions/README.md).
+- **What changed:** [Changelog](/changelog/).
