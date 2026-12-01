@@ -19,8 +19,9 @@ release into an app.
 - The Firefox message "ServiceWorker intercepted the request and encountered an
   unexpected error", which 0.1.6 counted as a failed request, is explained: Firefox
   logs it when a page is left while a worker is still loading a file through the
-  service worker (Avalon's language model). With the page left to finish, Breakdown
-  works offline in Firefox, which the new offline steps check.
+  service worker: Avalon's Grammar page starts the language model to highlight its
+  examples, and the test moved on as soon as the cards showed. Breakdown works offline
+  in Firefox, which the new offline steps check.
 
 ### Moving an app onto it
 
