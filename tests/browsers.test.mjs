@@ -48,14 +48,16 @@ test('summary: one row per browser, a mark per column, a note per problem', () =
           spec('use index.html', [t('chromium', 'expected'), t('firefox', 'unexpected', { results: [{ error: { message: 'Timed out\nmore' } }] })]),
           spec('offline', [t('chromium', 'flaky'), t('firefox', 'expected', { expectedStatus: 'failed', annotations: [{ type: 'known', description: 'no offline here' }] })]),
           spec('install', [t('chromium', 'expected'), t('firefox', 'skipped')]),
+          spec('open other.html', [t('chromium', 'unexpected', { results: [{ error: { message: 'Error: errors on the page\n\n+ Array [\n+   "console: Failed to load resource: 404 (/favicon.ico)",\n+ ]' } }] })]),
         ],
       },
     ],
   };
   const out = execFileSync(process.execPath, ['modules/browsers/summary.mjs', write('results.json', results)], { env: { ...process.env, GITHUB_STEP_SUMMARY: '' } }).toString();
-  assert.match(out, /\| Chromium \| ✅ \| ⚠️ \| ✅ \|/);
+  assert.match(out, /\| Chromium \| ❌ \| ⚠️ \| ✅ \|/);
   assert.match(out, /\| Firefox \| ❌ \| ⚠️ \| – \|/);
   assert.match(out, /❌ Firefox, use index\.html: Timed out/);
   assert.match(out, /⚠️ Firefox, offline \(known\): no offline here/);
   assert.match(out, /⚠️ Chromium, offline: passed only on a retry/);
+  assert.match(out, /❌ Chromium, open other\.html: console: Failed to load resource: 404 \(\/favicon\.ico\)\n/);
 });

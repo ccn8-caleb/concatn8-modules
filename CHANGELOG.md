@@ -30,6 +30,12 @@ release into an app.
   tests that has been run locally still checks clean. Apps should take the new copy.
 - The docs site leaves `node_modules` out of the export.
 
+### Fixed
+
+- The playground pages had no icon, so Chrome and Edge logged a missing
+  `/favicon.ico` on every page (the first thing the browser tests caught). They now
+  link `playground/favicon.svg`.
+
 ### Moving an app onto it
 
 1. `tools/vendor.sh <app>/tests/c8 browsers`, and copy `tools/check-copy.sh` in again.
