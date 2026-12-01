@@ -81,7 +81,9 @@ Android phone (Chrome) and a real iPhone (Safari):
 1. Open the site. Every page in the nav opens, in both languages and both themes.
 2. Install it: Android, ⋯ → **Install app**; iPhone, Share → **Add to Home Screen**.
    It opens from the home screen without the browser's address bar.
-3. Turn on airplane mode, open the installed app, and visit every page.
+3. Turn on airplane mode, open the installed app, and visit every page. Use the main
+   feature offline too (Breakdown in Reibun and Avalon, after one use online so the
+   language data is cached): the automated offline test only checks that pages open.
 4. Turn the network back on, deploy a new version, and open the app twice: the second
    time shows "Updated to vX".
 5. For apps that use them: the microphone (Shaberi), Google Drive sign-in (Kanji Nexus,

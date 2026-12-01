@@ -18,7 +18,10 @@ its settings live in `tests/browsers.json`. How to add it to an app:
 Errors are uncaught exceptions, unhandled rejections and `console.error` messages. A
 request to another site that fails (the hosted app picker, Google) doesn't count: it
 isn't the app's file, and the test runner's network may not reach it. Offline, failed
-requests don't count either.
+requests don't count either, in any engine's wording, nor does an uncaught network
+error from a fetch for something not cached yet (Reibun's tokenizer dictionary, which
+downloads on first use). The offline test checks that every page opens; what a page
+can do offline beyond that is in the by-hand checklist.
 
 ## Browsers
 
