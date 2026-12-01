@@ -6,6 +6,42 @@ number. The minor number only moves for a milestone called out on purpose. 0.x i
 alpha: anything may change between releases, so read the entry before copying a new
 release into an app.
 
+## [0.1.4] — 2026-12-01 — App shell and service worker
+
+### Added
+
+- **shell:** `hub.js`, the page shell: nav pills and the phone tab bar, the header
+  controls, the ⋯ sheet, the Data panel's frame with registered actions and the sync
+  badge, and the version footer with its "updated" notice. Taken from Kanji Nexus 0.6.10,
+  where Reibun and Avalon had copies. The app's name, picker id, pages, version and
+  credits come from `config.shell`; its Data panel blocks, picker and plugin context come
+  through `initShell`'s options. Fails on load without `config.shell`.
+- **sw:** `core.js`, the service worker (network first, offline from the cache, the
+  hosted app picker kept across deploys, optional cache-first files). Taken from Kanji
+  Nexus 0.6.10; Reibun, Avalon and Shaberi had copies. A classic script the app's `sw.js`
+  loads with `importScripts`.
+- **Playground:** a shell page (`playground/shell.html`) with a sample Data panel and the
+  sync badge, and a service worker (`playground/sw.js`). `config.serviceWorker` points at
+  it.
+- Tests run the service worker in a fake worker scope (install, activate, offline,
+  cache-first, the shared picker).
+
+### Fixed
+
+- The phone tab bar's label for screen readers was "Kanji Nexus" in every app; it's now
+  `config.shell.name`.
+
+### Moving an app onto it
+
+1. `tools/vendor.sh <app>/site/js/c8 shell sw` (only `sw` for an app without the shell).
+2. Add `shell` to `config.js` (see the shell reference, "Settings"): move `APPS`
+   there as `pages`, import the version from `../core/version.js`, and move the footer's
+   credits.
+3. Cut `core/hub.js` down to `initShell(pageId, { mountPicker, dataPanel, context })`,
+   the app's Data panel blocks and loading its data; re-export what pages import.
+4. Replace `sw.js` with the four lines in the sw reference ("Using it"), keeping
+   the cache name, and any cache-first rule as `cacheFirst`.
+
 ## [0.1.3] — 2026-12-01 — Google Drive
 
 ### Added

@@ -12,7 +12,7 @@ export default {
   // <meta name="theme-color"> for each theme (browser chrome and status bar).
   themeColor: { light: '#ffffff', dark: '#0f172a' },
   // The app's service worker, resolved against this file.
-  serviceWorker: new URL('../sw.js', import.meta.url),
+  serviceWorker: new URL('../playground/sw.js', import.meta.url),
 
   // japanese/dict.js: the JMdict shard folder (ending in /) and a version string for
   // cache busting, usually the app's build id.
@@ -22,4 +22,18 @@ export default {
   // Console, or '' for no Drive sync. Public by design. Its sign-in token is kept under
   // <prefix>_gdrive_token.
   drive: { clientId: '' },
+
+  // shell/hub.js: the app's name, its id in the concatn8 app picker, its pages (the
+  // nav), its version (apps import these from ../core/version.js) and the credits
+  // shown under the version.
+  shell: {
+    name: 'Playground',
+    pickerId: 'playground',
+    pages: [
+      { id: 'modules', ja: 'モジュール', en: 'Modules', tipJa: 'モジュールの見本', tipEn: 'Every module', file: 'index.html', icon: 'library' },
+      { id: 'shell', ja: 'シェル', en: 'Shell', tipJa: 'ページの枠組み', tipEn: 'The page shell', file: 'shell.html', icon: 'map' },
+    ],
+    version: { app: '0.0.0', build: 'dev', date: '', changelog: 'https://github.com/ccn8-caleb/concatn8-modules/blob/master/CHANGELOG.md' },
+    credits: [{ ja: 'フォント', en: 'Font', html: '<a href="https://rsms.me/inter/" target="_blank" rel="noopener noreferrer">Inter</a> (OFL)' }],
+  },
 };

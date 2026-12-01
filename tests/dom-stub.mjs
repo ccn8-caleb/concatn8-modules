@@ -15,3 +15,5 @@ globalThis.document = {
   addEventListener: () => {},
 };
 globalThis.window = { addEventListener: () => {} };
+// web-core's ui reads two media queries on import.
+globalThis.matchMedia = () => ({ matches: false, addEventListener: () => {} });
