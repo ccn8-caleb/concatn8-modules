@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { loadConfig } from '../modules/browsers/app-config.mjs';
+import { decide } from '../modules/browsers/tested.mjs';
 
 const dir = mkdtempSync(join(tmpdir(), 'c8-browsers-'));
 const write = (name, data) => {
@@ -60,4 +61,26 @@ test('summary: one row per browser, a mark per column, a note per problem', () =
   assert.match(out, /⚠️ Firefox, offline \(known\): no offline here/);
   assert.match(out, /⚠️ Chromium, offline: passed only on a retry/);
   assert.match(out, /❌ Chromium, open other\.html: console: Failed to load resource: 404 \(\/favicon\.ico\)\n/);
+});
+
+test('tested: development and manual runs test; master skips code that passed on development', async () => {
+  const base = { repo: 'o/app', sha: 'abc', workflowRef: 'o/app/.github/workflows/static.yml@refs/heads/master' };
+  const api = (runs, jobs) => async (path) => {
+    if (path === '/repos/o/app/git/commits/abc') return { tree: { sha: 'T1' } };
+    if (path.startsWith('/repos/o/app/actions/workflows/static.yml/runs?branch=development&event=push&status=success')) return { workflow_runs: runs };
+    if (path.startsWith('/repos/o/app/actions/runs/7/jobs')) return { jobs };
+    throw new Error(`unexpected ${path}`);
+  };
+  const never = async () => assert.fail('no API call expected');
+  assert.equal((await decide({ ...base, event: 'push', ref: 'refs/heads/development', get: never })).run, true);
+  assert.equal((await decide({ ...base, event: 'workflow_dispatch', ref: 'refs/heads/master', get: never })).run, true);
+
+  const master = { ...base, event: 'push', ref: 'refs/heads/master' };
+  const passed = [{ name: 'browsers', conclusion: 'success' }];
+  const run7 = { id: 7, html_url: 'u7', head_commit: { tree_id: 'T1' } };
+  assert.deepEqual(await decide({ ...master, get: api([run7], passed) }), { run: false, why: 'the same code passed on development: u7' });
+  // Another tree, or the job didn't pass there: test.
+  assert.equal((await decide({ ...master, get: api([{ ...run7, head_commit: { tree_id: 'T2' } }], passed) })).run, true);
+  assert.equal((await decide({ ...master, get: api([run7], [{ name: 'browsers', conclusion: 'skipped' }]) })).run, true);
+  assert.equal((await decide({ ...master, get: api([], passed) })).run, true);
 });
