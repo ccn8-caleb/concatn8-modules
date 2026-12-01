@@ -44,6 +44,10 @@ the shell, the service worker or the manifest.
      run's summary page. A built app (Katachi) builds first and serves `dist`.
    - The build job's `if:` starts with `!cancelled() && !failure() &&`, so a skipped
      `browsers` job doesn't stop the deploy and a failed one does.
+   - Every job after that with no `if:` of its own (usually `deploy`) needs
+     `if: ${{ !cancelled() && needs.build.result == 'success' }}`. GitHub skips a job
+     when any job it depends on, even indirectly, was skipped, so without it a release
+     that skipped the browser tests builds but never deploys.
 5. Check the copy in the lint job too: `tools/check-copy.sh tests/c8`.
 6. Add `.github/workflows/safari.yml` for the weekly real-Safari run (Kanji Nexus's is
    the reference).
