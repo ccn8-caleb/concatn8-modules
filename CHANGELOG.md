@@ -6,6 +6,27 @@ number. The minor number only moves for a milestone called out on purpose. 0.x i
 alpha: anything may change between releases, so read the entry before copying a new
 release into an app.
 
+## [0.1.2] — 2026-12-01 — Japanese text
+
+### Added
+
+- **japanese:** `kana` (romaji to kana in reading fields), `ime` (the reading an IME
+  composition passed through, Enter-to-next-field) and `dict` (JMdict lookups from
+  per-character shards), taken from Kanji Nexus 0.6.9, where Reibun had the same files.
+- **config.dict:** `dict` reads the shard folder and a cache-busting version from the
+  app's `config.js` (`dict: { url, version }`) instead of a path written into the code,
+  and fails on load without it.
+- **Playground:** kana fields, the IME reading and a lookup on a few sample shards.
+
+### Moving an app onto it
+
+1. `tools/vendor.sh <app>/site/js/c8 japanese`.
+2. Add `dict: { url: new URL('../../dict/', import.meta.url), version: BUILD }` to
+   `site/js/c8/config.js`, importing `BUILD` from `../core/version.js` (only if the app
+   uses `dict`).
+3. Import from `../c8/japanese/…` instead of `../core/kana.js`, `ime.js` and `dict.js`,
+   then delete those three files.
+
 ## [0.1.1] — 2026-12-01 — Family theme
 
 ### Added
