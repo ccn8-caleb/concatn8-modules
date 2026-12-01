@@ -7,6 +7,8 @@ import { toHiragana, toKatakana, splitReadings } from '../modules/web-core/util.
 import { attachKanaInput } from '../modules/japanese/kana.js';
 import { trackImeReading, bindEnterFlow } from '../modules/japanese/ime.js';
 import { lookup, pickEntry, meaningText, tagsFor } from '../modules/japanese/dict.js';
+import { driveConfigured, isSecureOrigin } from '../modules/drive/auth.js';
+import { decide, sha256 } from '../modules/drive/sync.js';
 
 const $ = (id) => document.getElementById(id);
 $('version').textContent = `v${C8_MODULES_VERSION}`;
@@ -117,3 +119,14 @@ async function lookUp() {
 bindEnterFlow([$('ime-word')], lookUp);
 $('dict-go').addEventListener('click', lookUp);
 lookUp();
+
+// drive: the three-way decision on hashes of the three texts. Sign-in needs a client ID
+// that lists this origin, which the playground doesn't have.
+async function showDecision() {
+  const hash = (id) => ($(id).value === '' ? null : sha256($(id).value));
+  const [baseHash, localHash, remoteHash] = await Promise.all(['sync-base', 'sync-local', 'sync-remote'].map(hash));
+  $('sync-out').textContent = `decide → ${decide({ localHash, remoteHash, baseHash })}`;
+}
+for (const id of ['sync-base', 'sync-local', 'sync-remote']) $(id).addEventListener('input', showDecision);
+showDecision();
+$('drive-out').textContent = `Client ID: ${driveConfigured ? 'set' : 'none (Drive sync off)'} · Secure origin: ${isSecureOrigin() ? 'yes' : 'no'}`;

@@ -6,6 +6,32 @@ number. The minor number only moves for a milestone called out on purpose. 0.x i
 alpha: anything may change between releases, so read the entry before copying a new
 release into an app.
 
+## [0.1.3] — 2026-12-01 — Google Drive
+
+### Added
+
+- **drive:** `auth` (Google sign-in with the token model, the token cached for its
+  hour), `files` (find, read, create, update and delete JSON files in the app's hidden
+  Drive folder) and `sync` (the push/pull/conflict decision and `sha256`), taken from
+  Kanji Nexus 0.6.9, where Katachi had copies of `auth` and `files`. Each app keeps its
+  own sync engine: what to store, how to merge and what to show.
+- **config.drive:** `auth` reads the OAuth client ID from the app's `config.js`
+  (`drive: { clientId }`, `''` for no Drive sync) and keys the token by
+  `storagePrefix`, and fails on load without them.
+- `files.findFile` escapes quotes in the file name.
+- **Playground:** the sync decision on three texts, and whether sign-in could run here.
+
+### Moving an app onto it
+
+1. `tools/vendor.sh <app>/site/js/c8 drive`.
+2. Add `drive: { clientId: '<the app\'s client ID>' }` to the app's `config.js`, and
+   check `storagePrefix` matches the token key the app used (`<prefix>_gdrive_token`),
+   so people stay signed in.
+3. Import from `c8/drive/auth.js`, `files.js` and `sync.js` instead of the app's copies,
+   and pass file names to `findFile` and `create`. `requestToken()` reads the client
+   ID from config; `driveConfigured` and `isSecureOrigin()` replace the app's own
+   checks.
+
 ## [0.1.2] — 2026-12-01 — Japanese text
 
 ### Added

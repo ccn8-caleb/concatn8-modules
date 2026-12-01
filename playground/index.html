@@ -89,6 +89,18 @@
     <p><output id="dict-out"></output></p>
   </section>
 
+  <section id="drive">
+    <h2>drive</h2>
+    <p class="panel-note" data-ja="同期の判断：前回の同期時・この端末・Driveの内容を変えてみてください。" data-en="The sync decision: change what both sides had at the last sync, this device and Drive."></p>
+    <div class="row">
+      <label><span data-ja="前回の同期" data-en="Last sync"></span><br><input id="sync-base" aria-label="last sync" data-placeholder-ja="前回の同期（空＝初回）" data-placeholder-en="Last sync (empty: never)" value="A"></label>
+      <label><span data-ja="この端末" data-en="This device"></span><br><input id="sync-local" aria-label="this device" data-placeholder-ja="この端末" data-placeholder-en="This device" value="A"></label>
+      <label><span data-ja="Drive" data-en="Drive"></span><br><input id="sync-remote" aria-label="Drive" data-placeholder-ja="Drive（空＝ファイルなし）" data-placeholder-en="Drive (empty: no file)" value="B"></label>
+    </div>
+    <p><output id="sync-out"></output></p>
+    <p><output id="drive-out"></output></p>
+  </section>
+
   <section id="icons">
     <h2>icons</h2>
     <div class="icons" id="icon-grid"></div>

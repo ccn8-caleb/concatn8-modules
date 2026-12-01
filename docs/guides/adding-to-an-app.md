@@ -22,8 +22,9 @@ time, so the whole copy is always one release.
 
 `site/js/c8/config.js` is the app's own file: copying a new release never touches it.
 The fields a module reads are required, and that module fails on load if one is
-missing: web-core's `prefs` needs the first three, and japanese's `dict` needs `dict`
-(see [japanese](../reference/japanese.md#dictjs)).
+missing: web-core's `prefs` needs the first three, japanese's `dict` needs `dict`
+(see [japanese](../reference/japanese.md#dictjs)), and drive needs `storagePrefix` and
+`drive` (see [drive](../reference/drive.md#settings)).
 
 ```js
 export default {

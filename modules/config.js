@@ -4,7 +4,8 @@
 // module fails on load without them.
 
 export default {
-  // web-core: localStorage keys become <prefix>_lang and <prefix>_theme.
+  // web-core: localStorage keys become <prefix>_lang and <prefix>_theme (drive adds
+  // <prefix>_gdrive_token).
   storagePrefix: 'c8_playground',
   // Language before the person picks one: 'ja' or 'en'.
   defaultLang: 'ja',
@@ -16,4 +17,9 @@ export default {
   // japanese/dict.js: the JMdict shard folder (ending in /) and a version string for
   // cache busting, usually the app's build id.
   dict: { url: new URL('../playground/dict/', import.meta.url), version: 'playground' },
+
+  // drive/auth.js: the app's OAuth "Web application" client ID from Google Cloud
+  // Console, or '' for no Drive sync. Public by design. Its sign-in token is kept under
+  // <prefix>_gdrive_token.
+  drive: { clientId: '' },
 };
