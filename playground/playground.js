@@ -4,6 +4,11 @@ import { getLang, getTheme, setLang, toggleTheme, onPrefsChange, applyStaticText
 import { toast, openMenu, choose, initTooltips, bindImeField } from '../modules/web-core/ui.js';
 import { icon, iconNames, hydrateIcons } from '../modules/web-core/icons.js';
 import { toHiragana, toKatakana, splitReadings } from '../modules/web-core/util.js';
+import { attachKanaInput } from '../modules/japanese/kana.js';
+import { trackImeReading, bindEnterFlow } from '../modules/japanese/ime.js';
+import { lookup, pickEntry, meaningText, tagsFor } from '../modules/japanese/dict.js';
+import { driveConfigured, isSecureOrigin } from '../modules/drive/auth.js';
+import { decide, sha256 } from '../modules/drive/sync.js';
 
 const $ = (id) => document.getElementById(id);
 $('version').textContent = `v${C8_MODULES_VERSION}`;
@@ -91,3 +96,37 @@ for (const name of Object.keys(BRANDS)) {
   $('brands').append(b);
 }
 pickBrand('Kanji Nexus');
+
+// japanese: kana fields, the IME reading and a dictionary lookup on the sample shards.
+attachKanaInput($('kana-input'));
+attachKanaInput($('kana-on'), { script: 'katakana', multi: true });
+let imeReading = null;
+const ime = trackImeReading($('ime-word'), (r) => {
+  imeReading = r;
+  $('ime-out').textContent = r ? `IME reading: ${r}` : 'IME reading: (none)';
+});
+$('ime-word').addEventListener('input', () => { if (!$('ime-word').value) ime.reset(); });
+async function lookUp() {
+  const word = $('ime-word').value.trim();
+  const entries = await lookup(word).catch(() => undefined);
+  if (entries === undefined) return ($('dict-out').textContent = 'Lookup failed (offline?)');
+  if (entries === null) return ($('dict-out').textContent = 'No dictionary installed');
+  const e = pickEntry(entries, imeReading);
+  $('dict-out').textContent = e
+    ? `${word}【${e.r.join('・')}】 ${meaningText(e)}${tagsFor(e).length ? ` [${tagsFor(e).join(', ')}]` : ''}${entries.length > 1 ? ` (${entries.length} entries)` : ''}`
+    : `${word}: not in the sample dictionary`;
+}
+bindEnterFlow([$('ime-word')], lookUp);
+$('dict-go').addEventListener('click', lookUp);
+lookUp();
+
+// drive: the three-way decision on hashes of the three texts. Sign-in needs a client ID
+// that lists this origin, which the playground doesn't have.
+async function showDecision() {
+  const hash = (id) => ($(id).value === '' ? null : sha256($(id).value));
+  const [baseHash, localHash, remoteHash] = await Promise.all(['sync-base', 'sync-local', 'sync-remote'].map(hash));
+  $('sync-out').textContent = `decide → ${decide({ localHash, remoteHash, baseHash })}`;
+}
+for (const id of ['sync-base', 'sync-local', 'sync-remote']) $(id).addEventListener('input', showDecision);
+showDecision();
+$('drive-out').textContent = `Client ID: ${driveConfigured ? 'set' : 'none (Drive sync off)'} · Secure origin: ${isSecureOrigin() ? 'yes' : 'no'}`;

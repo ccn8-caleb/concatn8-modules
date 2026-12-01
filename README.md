@@ -14,9 +14,11 @@ it on purpose. Why it works this way: decision 002 in `ccn8-caleb/org-philosophy
 |---|---|---|
 | `web-core` | `util`, `pwa` (install and offline), `prefs` (language and theme), `ui` (toast, menus, modals, tooltips, IME-safe inputs), `icons` | 0.1.0 |
 | `theme` | The font, design tokens and shared components (CSS), with a small `brand.css` per app | 0.1.1 |
-| Japanese text | Kana conversion, Japanese input, dictionary lookup | Planned |
-| Drive sync | Google sign-in and file access | Planned |
-| Sentence breakdown | Reibun and Avalon's engine and pages | Planned |
+| `japanese` | Kana input (`kana`), IME reading capture (`ime`), JMdict lookups (`dict`) | 0.1.2 |
+| `drive` | Google sign-in (`auth`), files in the app's hidden Drive folder (`files`), the sync decision (`sync`) | 0.1.3 |
+| `shell` | The page shell (`hub`): nav, phone tab bar, ⋯ sheet, Data panel frame, version footer | 0.1.4 |
+| `sw` | The service worker (`core`): network first, offline from the cache | 0.1.4 |
+| `breakdown` | The shared half of sentence breakdown: display, connection threads, logic chart, Grammar and Library pages, saved sentences (each app keeps its engine) | 0.1.5 |
 
 ## Try the modules
 

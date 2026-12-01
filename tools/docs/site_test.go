@@ -82,8 +82,8 @@ func TestExportLinks(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != n+2 { // + 404.html + playground/index.html
-		t.Errorf("exported %d HTML files, want %d pages + 404.html + the playground", len(files), n)
+	if len(files) != n+4 { // + 404.html + playground/index.html, shell.html and breakdown.html
+		t.Errorf("exported %d HTML files, want %d pages + 404.html + the three playground pages", len(files), n)
 	}
 
 	checked := 0

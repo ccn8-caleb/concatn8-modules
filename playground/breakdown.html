@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>concatn8 modules: breakdown</title>
+  <link rel="stylesheet" href="../modules/theme/tokens.css">
+  <link rel="stylesheet" href="../modules/theme/base.css">
+  <link rel="stylesheet" href="../modules/breakdown/breakdown.css">
+  <style>
+    main { padding: calc(var(--header-total) + 16px) 16px 96px; max-width: 760px; margin: 0 auto; }
+    textarea { width: 100%; min-height: 5em; font: inherit; padding: 8px; }
+    .pg-block { margin: 16px 0; }
+  </style>
+  <script type="module" src="breakdown.js"></script>
+</head>
+<body>
+  <header id="top-bar">
+    <div class="brand-group">
+      <span class="brand-title" data-ja="遊び場" data-en="Playground">遊び場</span>
+      <div id="nexus-hub-slot"></div>
+    </div>
+    <div id="nexus-hub-controls"></div>
+  </header>
+
+  <main>
+    <h1>breakdown</h1>
+    <p class="panel-note" data-ja="おもちゃのエンジン（空白で区切るだけ）で、共有の表示部分を動かします。本物のエンジンは例文とアヴァロンにあります。" data-en="A toy engine (it only splits on spaces) drives the shared display. The real engines live in Reibun and Avalon."></p>
+    <textarea id="bd-text" aria-label="text">I stayed home because it rained.
+
+However, the sun came out. Take fruit, for example apples.</textarea>
+    <div id="bd-out"></div>
+  </main>
+</body>
+</html>
