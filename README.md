@@ -1,0 +1,58 @@
+# concatn8-modules
+
+**Docs: [modules-docs.concatn8.com](https://modules-docs.concatn8.com)**, published from
+`master`, with the playground. Locally, `make docs` serves a live preview on
+http://localhost:6060, and the pages are readable as Markdown in [`docs/`](docs/index.md).
+
+Shared web modules for the concatn8 apps (Kanji Nexus, Reibun, Avalon, Shaberi and
+jpconj). Each module is plain ES modules with no build step. An app takes a copy of a
+released version, so it keeps working offline and only changes when someone updates
+it on purpose. Why it works this way: decision 002 in `ccn8-caleb/org-philosophy`
+(`docs/decisions/002-keep-shared-web-modules-in-one-repository.md`).
+
+| Module | What's in it | Status |
+|---|---|---|
+| `web-core` | `util`, `pwa` (install and offline), `prefs` (language and theme), `ui` (toast, menus, modals, tooltips, IME-safe inputs), `icons` | 0.1.0 |
+| Japanese text | Kana conversion, Japanese input, dictionary lookup | Planned |
+| Drive sync | Google sign-in and file access | Planned |
+| Sentence breakdown | Reibun and Avalon's engine and pages | Planned |
+
+The theme (`base.css`) joins `web-core` in a later release.
+
+## Try the modules
+
+```bash
+python3 -m http.server 8765    # then open http://localhost:8765/playground/
+make check                     # what CI runs: module tests + docs site tests
+```
+
+The playground runs each module on its own, outside any app, with its own
+[`modules/config.js`](modules/config.js).
+
+## Adding the modules to an app, and releasing
+
+On the docs site: [Adding the modules to an app](docs/guides/adding-to-an-app.md) and
+[Releasing](docs/guides/releasing.md). In short: `tools/vendor.sh <app>/site/js/c8`
+copies a release in, the app fills in its own `site/js/c8/config.js`, and
+`tools/check-copy.sh` in the app's CI fails if the copy is edited. **Never edit the copy
+in an app.**
+
+## Layout
+
+```
+modules/
+  version.js         the release version, copied into every app
+  config.js          the playground's config (each app has its own)
+  web-core/          one folder per module
+playground/          every module running on its own
+tools/vendor.sh      copy a release into an app
+tools/check-copy.sh  fail if an app's copy was edited
+tools/docs/          the docs site server (Go; make docs)
+tests/               node --test; release.test.mjs checks the release rules
+docs/                the docs site's pages
+docs/decisions/      decisions that only concern the modules
+```
+
+Modules may import their own files (`./x.js`), another module (`../web-core/x.js`)
+and `../config.js`, nothing else, because that's all an app's copy has. A test checks
+it.
