@@ -6,6 +6,19 @@ number. The minor number only moves for a milestone called out on purpose. 0.x i
 alpha: anything may change between releases, so read the entry before copying a new
 release into an app.
 
+## [0.1.10] — 2026-12-08 — WebKit's failed fetch while offline
+
+### Fixed
+
+- **browsers:** WebKit logs a failed request as "Fetch API cannot load <url>." (or
+  `XMLHttpRequest`, `EventSource`) even when the app catches the rejection, and
+  Playwright reports that line as an uncaught error cut at its first colon, so it
+  showed as `uncaught: /localhost:4173/kanji/96.json?v=….`. Offline, it now counts as
+  a failed request like the other engines' wording. Found on Kanji Nexus: offline, the
+  drill's kanji pop-up asked for a detail file that was never cached, which the app
+  handles (the breakdown stays hidden) but WebKit and iPhone failed the run on. The
+  wording now lives in `browsers/errors.mjs`, with tests. Nothing for apps to change.
+
 ## [0.1.9] — 2026-12-01 — Main features tested offline
 
 ### Changed
