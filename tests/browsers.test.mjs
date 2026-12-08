@@ -9,6 +9,7 @@ import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { loadConfig } from '../modules/browsers/app-config.mjs';
 import { decide } from '../modules/browsers/tested.mjs';
+import { isFailedLoad, pageErrorText } from '../modules/browsers/errors.mjs';
 
 const dir = mkdtempSync(join(tmpdir(), 'c8-browsers-'));
 const write = (name, data) => {
@@ -89,4 +90,41 @@ test('tested: development and manual runs test; master skips code that passed on
   assert.equal((await decide({ ...master, get: api([{ ...run7, head_commit: { tree_id: 'T2' } }], passed) })).run, true);
   assert.equal((await decide({ ...master, get: api([run7], [{ name: 'browsers', conclusion: 'skipped' }]) })).run, true);
   assert.equal((await decide({ ...master, get: api([], passed) })).run, true);
+});
+
+// A WebKit console line as Playwright reports it: split at the first ":" into name and
+// message, the whole line at the start of the stack (see errors.mjs).
+const webkitPageError = (line) => {
+  const i = line.indexOf(':');
+  const err = new Error(line.slice(i + 2));
+  err.name = line.slice(0, i);
+  err.stack = `${line}\n    at loadDetail (http://localhost:4173/js/core/kanji-info.js:182:7)`;
+  return err;
+};
+
+test('errors: each engine\'s wording of a failed request counts as one', () => {
+  for (const text of [
+    'Failed to load resource: net::ERR_INTERNET_DISCONNECTED',
+    'TypeError: Failed to fetch',
+    'TypeError: NetworkError when attempting to fetch resource.',
+    'TypeError: Load failed',
+    'Fetch API cannot load http://localhost:4173/kanji/96.json?v=3104aa4d3dcf.',
+    'XMLHttpRequest cannot load http://localhost/a.json due to access control checks.',
+    'EventSource cannot load http://localhost/events.',
+  ]) assert.ok(isFailedLoad(text), text);
+});
+
+test('errors: WebKit\'s failed fetch, as Playwright splits it, counts as a failed request', () => {
+  const err = webkitPageError('Fetch API cannot load http://localhost:4173/kanji/96.json?v=3104aa4d3dcf.');
+  assert.equal(err.message, '/localhost:4173/kanji/96.json?v=3104aa4d3dcf.'); // what the run showed
+  assert.ok(isFailedLoad(pageErrorText(err)));
+  // Without a stack, the name still carries the wording.
+  err.stack = '';
+  assert.ok(isFailedLoad(pageErrorText(err)));
+});
+
+test('errors: a real error does not count as a failed request', () => {
+  for (const err of [new TypeError("Cannot read properties of undefined (reading 'label')"), new Error('kanji data 96.json: HTTP 500'), webkitPageError('ReferenceError: Can\'t find variable: grid')]) {
+    assert.ok(!isFailedLoad(pageErrorText(err)), String(err));
+  }
 });

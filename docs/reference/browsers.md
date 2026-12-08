@@ -32,6 +32,12 @@ error" when a page is left while one of its workers is still loading a file thro
 the service worker, because the load is cancelled. It counts as a failed request, not
 an error: the offline steps are what show the file loads when the page waits for it.
 
+WebKit logs a failed request as "Fetch API cannot load <url>." (or `XMLHttpRequest`,
+`EventSource`), even when the app catches the rejection. Playwright reports that line
+as an uncaught error, cut at its first colon (inside `http://`), so it shows as
+`uncaught: /localhost:4173/…`. It counts as a failed request too. The wording for
+every engine is in `errors.mjs`.
+
 ## When the tests run
 
 They run once per change, to keep CI minutes down. `tested.mjs` decides, in a small
@@ -126,6 +132,7 @@ desktop and in the ⋯ sheet on phones).
 | `playwright.config.mjs` | The browsers, the static server, the reporters |
 | `smoke.spec.mjs` | The tests above |
 | `app-config.mjs` | Reads and checks `tests/browsers.json` |
+| `errors.mjs` | How each engine words a failed request, for telling it from a real error |
 | `serve.mjs` | A static server with the apps' MIME types: `node serve.mjs <dir> <port>` |
 | `summary.mjs` | Turns the results into the README table, on the run's summary page |
 | `tested.mjs` | Whether this run needs the tests (above): writes `run=true` or `run=false` to the job's outputs |
